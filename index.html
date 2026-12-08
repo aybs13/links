@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayub Rantesalu Links</title>
+<meta name="claude:search" content="A link-in-bio page in the style of Linktree for a full-stack developer: a draggable ID-card on a lanyard with photo and name that swings back with spring physics, a short bio, a stack of rounded link buttons to GitHub, LinkedIn, YouTube, portfolio and email, and cards for featured projects. White-to-lavender theme with purple accents and a dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal, friendly, polished — same as the portfolio site
+   IDEA the portfolio's own white-purple theme shrunk into a pocket link card
+   PICTURE the portfolio's draggable lanyard ID card with photo, swinging on spring physics
+   COLOUR white → lavender ground, purple #6a48e6 / #8f6fff, ink #1d1733; night #0c0a1a
+   TYPE Plus Jakarta Sans 800/600 + JetBrains Mono for small tags
+   LAYOUT one centred 560px column: lanyard card, bio, link buttons, project cards, footer */
+:root{color-scheme:light dark;--ungu:light-dark(#6a48e6,#8b6cff);--ungu-2:light-dark(#8f6fff,#b39dff);--lav-1:light-dark(#faf8ff,#130f27);--lav-2:light-dark(#f1ebff,#1a1436);--lav-3:light-dark(#e2d6ff,#2d2459);--tinta:light-dark(#1d1733,#efeaff);--redup:light-dark(#5e5779,#a9a1c9);--garis:light-dark(rgba(124,92,255,.16),rgba(167,139,250,.18));--kartu:light-dark(#ffffff,#181330);--bg:light-dark(#ffffff,#0c0a1a);--bayang:light-dark(0 1px 2px rgba(58,32,140,.05),0 1px 2px rgba(0,0,0,.3)),light-dark(0 24px 50px -28px rgba(76,46,170,.4),0 24px 50px -28px rgba(0,0,0,.8));--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tinta);font:16px/1.55 "Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ungu);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--lav-1) 45%,var(--lav-2) 100%)}
+.blob{position:absolute;border-radius:50%}
+.b1{width:60vmax;height:60vmax;top:-25vmax;right:-18vmax;background:radial-gradient(closest-side,light-dark(rgba(196,176,255,.6),rgba(109,85,201,.35)),transparent);animation:mA 26s ease-in-out infinite alternate}
+.b2{width:50vmax;height:50vmax;bottom:-22vmax;left:-18vmax;background:radial-gradient(closest-side,light-dark(rgba(221,207,255,.75),rgba(90,64,190,.3)),transparent);animation:mB 32s ease-in-out infinite alternate}
+.dots{position:absolute;inset:0;background-image:radial-gradient(light-dark(rgba(106,72,230,.12),rgba(167,139,250,.14)) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(60% 50% at 50% 18%,#000 10%,transparent 70%);mask-image:radial-gradient(60% 50% at 50% 18%,#000 10%,transparent 70%)}
+#jaringan{position:absolute;inset:0;width:100%;height:100%}
+@keyframes kedip{50%{opacity:0}}
+@keyframes mA{to{transform:translate3d(-30px,22px,0)}}
+@keyframes mB{to{transform:translate3d(26px,-20px,0)}}
+</style>
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><canvas id="jaringan"></canvas></div>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:0 max(4vw,16px) 12px}
+.brandbar{position:relative;z-index:3;display:flex;align-items:center;gap:8px;justify-content:center;padding:18px 0 14px;font:800 17px/1 var(--mono);letter-spacing:-.02em}
+.prompt{color:var(--ungu)}
+.brand-teks::after{content:"";display:inline-block;width:9px;height:1.05em;margin-left:4px;vertical-align:-.15em;background:var(--ungu);animation:kedip 1.05s steps(1) infinite}
+.panggung{position:relative;height:590px;perspective:1200px;margin-bottom:8px}
+.tali{position:absolute;left:50%;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1}
+.ayun{position:absolute;top:0;left:50%;width:236px;margin-left:-118px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;z-index:2}
+.ayun.ditarik{cursor:grabbing}
+.klip{width:46px;height:30px;margin:-6px auto 0;border-radius:9px;background:linear-gradient(180deg,#ece6ff,#b9a7f5);border:1px solid rgba(106,72,230,.4);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(60,30,150,.5)}
+.klip span{width:22px;height:6px;border-radius:4px;background:rgba(106,72,230,.55)}
+.kartu{width:236px;margin-top:-4px;padding:8px 8px 14px;border-radius:20px;background:light-dark(linear-gradient(160deg,#ffffff,#f4efff),linear-gradient(160deg,#1d1740,#130f27));background:linear-gradient(160deg,var(--kartu-a),var(--kartu-b));border:1px solid light-dark(rgba(106,72,230,.22),rgba(167,139,250,.25));box-shadow:0 2px 4px rgba(58,32,140,.06),0 40px 70px -30px light-dark(rgba(76,46,170,.55),rgba(0,0,0,.9));text-align:center;transform-style:preserve-3d;will-change:transform}
+:root{--kartu-a:light-dark(#ffffff,#1d1740);--kartu-b:light-dark(#f4efff,#130f27);--kepala:light-dark(linear-gradient(120deg,#241a4d,#3b2a86),linear-gradient(120deg,#6a48e6,#8f6fff))}
+.kepala{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-radius:14px 14px 6px 6px;background:linear-gradient(120deg,#241a4d,#3b2a86);color:#c9b8ff;font:500 12px/1 var(--mono)}
+.kepala b{color:#fff;letter-spacing:.18em;font-size:11.5px}
+.foto{margin:8px 0 12px;border-radius:12px;overflow:hidden;aspect-ratio:1/1.05;background:var(--lav-2)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none}
+.kartu h1{margin:0;font:800 18px/1.2 var(--mono);letter-spacing:-.02em;color:var(--tinta)}
+.peran{font:500 10.5px/1.3 var(--mono);color:var(--redup);letter-spacing:.12em;margin:4px 0 10px}
+.kode{display:inline-block;font:700 11px/1 var(--mono);color:var(--ungu);padding:5px 12px;border-radius:7px;background:light-dark(rgba(106,72,230,.09),rgba(139,108,255,.14));border:1px dashed light-dark(rgba(106,72,230,.4),rgba(167,139,250,.4))}
+.barcode{height:22px;margin:12px 18px 0;opacity:.5;background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 4px,var(--tinta) 4px 5px,transparent 5px 8px,var(--tinta) 8px 11px,transparent 11px 13px)}
+.petunjuk{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font:500 13px/1.3 var(--mono);color:var(--ungu)}
+.top{text-align:center;margin-bottom:28px}
+.bio{margin:0 auto;max-width:440px;color:var(--redup)}
+.bio strong{color:var(--tinta)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{font:500 13px/1 var(--mono);padding:8px 12px;border-radius:999px;background:light-dark(rgba(106,72,230,.08),rgba(139,108,255,.12));border:1px solid var(--garis);color:var(--ungu)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kepala{background:linear-gradient(120deg,#6a48e6,#8f6fff);color:#e9e1ff}}
+:root[data-theme=dark] .kepala{background:linear-gradient(120deg,#6a48e6,#8f6fff);color:#e9e1ff}
+</style>
+<div class="wrap">
+  <div class="brandbar"><span class="prompt">&gt;_</span><span class="brand-teks">aybs13</span></div>
+  <div class="panggung" id="panggung">
+    <svg class="tali" aria-hidden="true">
+      <defs><linearGradient id="gtali" x1="0" x2="0" y1="0" y2="1" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f6fff" stop-opacity=".15"/><stop offset="1" stop-color="#6a48e6"/></linearGradient></defs>
+      <path id="taliKiri" stroke="url(#gtali)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path id="taliKanan" stroke="url(#gtali)" stroke-width="9" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="ayun" id="ayun">
+      <div class="klip" aria-hidden="true"><span></span></div>
+      <div class="kartu" id="kartu">
+        <div class="kepala"><span>&gt;_</span><b>DEV_ID</b><span>&lt;/&gt;</span></div>
+        <div class="foto"><img src="foto.webp" alt="Foto Ayub Rantesalu" draggable="false"></div>
+        <h1>Ayub.Rantesalu</h1>
+        <div class="peran">FULL-STACK DEV &amp; SECURITY</div>
+        <div class="kode">AYB-13-DEV</div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="petunjuk">← tarik kartunya →</p>
+  </div>
+
+  <header class="top">
+    <p class="bio"><strong>Full-stack JavaScript developer</strong> dari Toraja. Membangun web app, dApp Web3, dan sistem game Roblox, dari antarmuka sampai logika di baliknya.</p>
+    <ul class="tags"><li>React</li><li>Next.js</li><li>Node.js</li><li>Laravel</li><li>Solidity</li><li>Roblox Lua</li></ul>
+  </header>
+
+<style>
+.links{display:grid;gap:12px;margin:0 0 36px}
+.btn{display:flex;align-items:center;gap:14px;min-height:62px;padding:12px 18px;background:var(--kartu);border:1px solid var(--garis);border-radius:999px;text-decoration:none;color:var(--tinta);font-weight:700;font-size:17px;box-shadow:var(--bayang);transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ungu-2)}
+.btn:focus-visible{outline:3px solid var(--ungu);outline-offset:3px}
+.ic{width:40px;height:40px;flex:none;border-radius:999px;display:grid;place-items:center;background:light-dark(rgba(106,72,230,.08),rgba(139,108,255,.14));color:var(--ungu)}
+.ic svg{width:22px;height:22px}
+.btn .t{flex:1}
+.btn small,.card i{font-family:var(--mono)}
+.btn small{display:block;font-weight:500;font-size:13px;color:var(--redup);line-height:1.3}
+.btn .go{color:var(--ungu);font-size:20px}
+.btn.utama{background:linear-gradient(135deg,var(--ungu),var(--ungu-2));color:#fff;border:none;box-shadow:0 12px 24px -14px rgba(106,72,230,.95)}
+.btn.utama small{color:rgba(255,255,255,.85)}
+.btn.utama .ic{background:rgba(255,255,255,.2);color:#fff}
+.btn.utama .go{color:#fff}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 10px 10px 18px;background:var(--kartu);border:1px dashed var(--ungu-2);border-radius:28px}
+.mail a{flex:1;font-weight:700;color:var(--tinta);text-decoration:none;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:none;cursor:pointer;font:600 15px "Plus Jakarta Sans",sans-serif;color:#fff;background:linear-gradient(135deg,var(--ungu),var(--ungu-2))}
+.copy:focus-visible{outline:3px solid var(--ungu);outline-offset:2px}
+</style>
+  <nav class="links" aria-label="Tautan utama">
+    <a class="btn utama" href="https://ayubrantesalu-portfolio.netlify.app/">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2M3 13h18"/></svg></span>
+      <span class="t">Portofolio<small>Proyek, studi kasus, sertifikat &amp; CV</small></span><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://github.com/aybs13">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+      <span class="t">GitHub<small>Kode proyek web, Web3, AI &amp; game</small></span><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://linkedin.com/in/ayub-rantesalu-106361307/">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 8.6h3.2V20H4.6zM6.2 3.5a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM9.9 8.6H13v1.6c.4-.9 1.6-1.9 3.3-1.9 3.5 0 4.1 2.3 4.1 5.3V20h-3.2v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H9.9Z"/></svg></span>
+      <span class="t">LinkedIn<small>Pengalaman &amp; kontak profesional</small></span><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://www.youtube.com/@wilss13">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.6 3Z"/></svg></span>
+      <span class="t">YouTube<small>@wilss13</small></span><span class="go" aria-hidden="true">→</span>
+    </a>
+    <div class="mail">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>
+      <a href="mailto:ayubrantesalu7@gmail.com">ayubrantesalu7@gmail.com</a>
+      <button class="copy" id="copyMail" type="button">Salin email</button>
+    </div>
+  </nav>
+
+<style>
+h2{margin:0 0 14px;font:800 20px/1.1 var(--mono);letter-spacing:-.02em}
+h2 span{color:var(--ungu)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 36px}
+.card{display:flex;flex-direction:column;gap:6px;padding:14px 14px 16px;border-radius:22px;background:linear-gradient(160deg,var(--kartu),var(--lav-1));border:1px solid var(--garis);box-shadow:var(--bayang);text-decoration:none;color:var(--tinta);transition:transform .3s ease}
+.card:hover{transform:translateY(-3px)}
+.card:focus-visible{outline:3px solid var(--ungu);outline-offset:2px}
+.sw{height:70px;border-radius:14px;margin-bottom:6px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.card b{font-size:16px;line-height:1.25}
+.card span{font-size:14px;color:var(--redup);line-height:1.45}
+.card i{margin-top:auto;padding-top:4px;font:500 12.5px/1.4 var(--mono);font-style:normal;color:var(--ungu)}
+@media(max-width:440px){.proj{grid-template-columns:minmax(0,1fr)}}
+footer{text-align:center;padding:0 16px 40px;color:var(--redup);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+  <h2><span>&gt;</span> proyek_pilihan</h2>
+  <div class="proj" id="proj"></div>
+</div>
+<footer>© Ayub Rantesalu · Rantepao, Toraja Utara</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const projects = [
+    {n:"Virtual Tour Toraja 360°", k:"360°", d:"Tur virtual budaya Toraja untuk Dinas Pariwisata Toraja Utara.", s:"Next.js · Three.js", u:"https://github.com/aybs13/Virtual_tour-js", g:"135deg,#6a48e6,#a88cff"},
+    {n:"AI Website Generator", k:"AI", d:"Form singkat jadi website profil & katalog UMKM, dibuat oleh LLM.", s:"Next.js · TypeScript · Zod", u:"https://github.com/aybs13/Website-AI-Generator", g:"135deg,#4f2fd0,#8f6fff"},
+    {n:"NFT Marketplace", k:"NFT", d:"Mint, jual, dan beli NFT di Polygon Amoy testnet.", s:"Solidity · ethers.js · IPFS", u:"https://github.com/aybs13/NFTMarketplace", g:"135deg,#8f6fff,#c4b0ff"},
+    {n:"Desa Wisata Ne' Gandeng", k:"CI4", d:"Booking Tongkonan, kupon, pembayaran Midtrans & refund.", s:"CodeIgniter 4 · MySQL", u:"https://github.com/aybs13/Desa_wisata", g:"135deg,#3b2a8f,#6a48e6"}
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  document.getElementById('proj').innerHTML = projects.map(p => `
+    <a class="card" href="${esc(p.u)}">
+      <div class="sw" style="background:linear-gradient(${p.g})">${esc(p.k)}</div>
+      <b>${esc(p.n)}</b><span>${esc(p.d)}</span><i>${esc(p.s)}</i>
+    </a>`).join('');
+
+  const toast = document.getElementById('toast');
+  let timer;
+  const show = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 1800); };
+  document.getElementById('copyMail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('ayubrantesalu7@gmail.com'); show('Email disalin'); }
+    catch (e) { show('Salin manual: ayubrantesalu7@gmail.com'); }
+  });
+
+  // Kartu ID lanyard: bisa ditarik ke segala arah, memantul kembali dengan pegas 2D.
+  const wadah = document.getElementById('panggung'), el = document.getElementById('ayun'), kartu = document.getElementById('kartu');
+  const tKiri = document.getElementById('taliKiri'), tKanan = document.getElementById('taliKanan');
+  const DIAM_Y = 120, MAKS = 330, TAMBAT = 56, K = 60, REDAM = 7;
+  const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0, y = DIAM_Y, vx = 0, vy = 0, tarik = false, gx = 0, gy = 0, px = 0, py = 0, raf = 0, tampil = true, akhir = performance.now();
+  const batasi = (nx, ny) => { const d = Math.hypot(nx, ny); if (d > MAKS) { const k = MAKS / d; nx *= k; ny *= k; } return [nx, Math.max(80, ny)]; };
+  const tali = (ax, ex) => { const bx = x + ex, by = y, kendur = Math.max(0, DIAM_Y - Math.hypot(x, y)) * 0.6; return `M${ax} 0 Q${(ax + bx) / 2} ${by / 2 + kendur} ${bx} ${by}`; };
+  const terapkan = () => {
+    const sudut = -Math.atan2(x, y) * 180 / Math.PI, putarY = Math.max(-35, Math.min(35, -vx * 0.06));
+    el.style.transform = `translate(${x}px, ${y}px) rotate(${sudut}deg)`;
+    kartu.style.transform = `rotateY(${putarY}deg)`;
+    tKiri.setAttribute('d', tali(-TAMBAT, -9));
+    tKanan.setAttribute('d', tali(TAMBAT, 9));
+  };
+  const loop = t => {
+    const dt = Math.min(0.033, (t - akhir) / 1000); akhir = t;
+    if (tarik) {
+      const [tx, ty] = batasi(px - gx, py - gy), f = Math.min(1, dt * 22);
+      const nx = x + (tx - x) * f, ny = y + (ty - y) * f;
+      vx = (nx - x) / Math.max(dt, 0.001); vy = (ny - y) / Math.max(dt, 0.001); x = nx; y = ny;
+    } else {
+      const sx = diam ? 0 : Math.sin(t / 1300) * 7;
+      vx += (-K * (x - sx) - REDAM * vx) * dt; vy += (-K * (y - DIAM_Y) - REDAM * vy) * dt;
+      x += vx * dt; y += vy * dt; [x, y] = batasi(x, y);
+    }
+    terapkan();
+    if (tampil) raf = requestAnimationFrame(loop);
+  };
+  const lokal = e => { const r = wadah.getBoundingClientRect(); return [e.clientX - (r.left + r.width / 2), e.clientY - r.top]; };
+  el.addEventListener('pointerdown', e => { tarik = true; [px, py] = lokal(e); gx = px - x; gy = py - y; try { el.setPointerCapture(e.pointerId); } catch (_) {} el.classList.add('ditarik'); });
+  addEventListener('pointermove', e => { if (tarik) [px, py] = lokal(e); }, { passive: true });
+  const lepas = () => { tarik = false; el.classList.remove('ditarik'); };
+  addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
+  const io = new IntersectionObserver(([en]) => { tampil = en.isIntersecting; cancelAnimationFrame(raf); if (tampil) { akhir = performance.now(); raf = requestAnimationFrame(loop); } });
+  io.observe(wadah);
+  terapkan();
+
+  // Latar jaringan: titik ungu yang saling terhubung (sama seperti portofolio).
+  const cv = document.getElementById('jaringan'), cx = cv.getContext('2d');
+  let W = 0, H = 0, titik = [], rafN = 0;
+  const kursor = { x: -9999, y: -9999 }, JARAK = 150;
+  const gelap = () => document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  const ukur = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(22, Math.min(60, Math.round(W * H / 22000)));
+    titik = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, r: Math.random() * 1.6 + 1 }));
+  };
+  const gambar = () => {
+    cx.clearRect(0, 0, W, H);
+    const g = gelap(), A = g ? '167,139,250' : '106,72,230', B = g ? '196,176,255' : '143,111,255';
+    for (let i = 0; i < titik.length; i++) {
+      const a = titik[i];
+      for (let j = i + 1; j < titik.length; j++) {
+        const b = titik[j], d2 = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+        if (d2 < JARAK * JARAK) { cx.strokeStyle = `rgba(${A},${(g ? .2 : .16) * (1 - Math.sqrt(d2) / JARAK)})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+      }
+      const k2 = (a.x - kursor.x) ** 2 + (a.y - kursor.y) ** 2;
+      if (k2 < 190 * 190) { cx.strokeStyle = `rgba(${B},${.35 * (1 - Math.sqrt(k2) / 190)})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(kursor.x, kursor.y); cx.stroke(); }
+      cx.fillStyle = `rgba(${A},${g ? .55 : .45})`; cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, Math.PI * 2); cx.fill();
+    }
+  };
+  const langkah = () => {
+    for (const p of titik) { p.x += p.vx; p.y += p.vy; if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10; }
+    gambar(); rafN = requestAnimationFrame(langkah);
+  };
+  ukur();
+  if (diam) gambar(); else rafN = requestAnimationFrame(langkah);
+  let tunda; addEventListener('resize', () => { clearTimeout(tunda); tunda = setTimeout(() => { ukur(); gambar(); }, 150); });
+  addEventListener('pointermove', e => { kursor.x = e.clientX; kursor.y = e.clientY; }, { passive: true });
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(rafN); if (!document.hidden && !diam) rafN = requestAnimationFrame(langkah); });
+}
+</script>
+</body>
+</html>
